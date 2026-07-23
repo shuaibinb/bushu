@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>多语言翻译器</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="translator" aria-label="多语言翻译器">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Multi-language Translator</p>
+            <h1>多语言翻译器</h1>
+          </div>
+          <div class="status-pill" id="serviceStatus">在线翻译</div>
+        </header>
+
+        <div class="language-row">
+          <label class="select-wrap">
+            <span>源语言</span>
+            <select id="sourceLanguage"></select>
+          </label>
+
+          <button class="icon-button" id="swapButton" type="button" title="交换语言" aria-label="交换语言">
+            ⇄
+          </button>
+
+          <label class="select-wrap">
+            <span>目标语言</span>
+            <select id="targetLanguage"></select>
+          </label>
+        </div>
+
+        <div class="editor-grid">
+          <label class="pane">
+            <span class="pane-title">输入</span>
+            <textarea id="sourceText" spellcheck="true" placeholder="输入要翻译的内容..."></textarea>
+          </label>
+
+          <label class="pane output-pane">
+            <span class="pane-title">译文</span>
+            <textarea id="translatedText" readonly placeholder="译文会显示在这里"></textarea>
+          </label>
+        </div>
+
+        <div class="action-row">
+          <button class="primary-button" id="translateButton" type="button">翻译</button>
+          <button class="secondary-button" id="clearButton" type="button">清空</button>
+          <button class="secondary-button" id="copyButton" type="button">复制译文</button>
+          <button class="secondary-button" id="speakButton" type="button">跟读译文</button>
+        </div>
+
+        <p class="message" id="message" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
